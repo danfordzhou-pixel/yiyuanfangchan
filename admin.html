@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>奕圆探房｜线索后台</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="admin-page">
+    <header class="admin-header">
+      <a class="brand admin-brand" href="index.html" aria-label="返回官网首页">
+        <span class="brand-mark">
+          <img src="assets/yiyuan-logo.png" alt="奕圆探房">
+        </span>
+        <span class="brand-copy">
+          <strong>线索后台</strong>
+          <small>奕圆房地产经纪有限公司</small>
+        </span>
+      </a>
+      <nav class="admin-actions" aria-label="后台操作">
+        <a href="index.html">官网首页</a>
+        <a class="admin-export" href="/api/leads.csv">导出 CSV</a>
+      </nav>
+    </header>
+
+    <main class="admin-shell">
+      <section class="admin-hero">
+        <div>
+          <p class="section-kicker">客户留资管理</p>
+          <h1>买房客户与卖房业主线索</h1>
+          <p>前台“我要买房 / 我要卖房”提交后会自动进入这里。建议顾问每天查看新线索，并更新跟进状态。</p>
+        </div>
+        <div class="admin-summary" id="summaryCards" aria-live="polite"></div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="filterTitle">
+        <div class="admin-panel-head">
+          <div>
+            <p class="section-kicker">筛选</p>
+            <h2 id="filterTitle">线索列表</h2>
+          </div>
+          <button class="refresh-btn" id="refreshLeads" type="button">刷新</button>
+        </div>
+        <div class="admin-filters">
+          <label>
+            <span>线索类型</span>
+            <select id="typeFilter">
+              <option value="all">全部类型</option>
+              <option value="buy">买房客户</option>
+              <option value="sell">卖房业主</option>
+            </select>
+          </label>
+          <label>
+            <span>跟进状态</span>
+            <select id="statusFilter">
+              <option value="all">全部状态</option>
+              <option value="new">新线索</option>
+              <option value="contacted">已联系</option>
+              <option value="following">跟进中</option>
+              <option value="done">已完成</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="lead-list" id="leadList" aria-live="polite"></div>
+        <p class="empty-leads" id="emptyLeads">暂无线索。</p>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
